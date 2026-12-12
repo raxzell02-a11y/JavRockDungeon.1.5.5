@@ -1,0 +1,61 @@
+name: JavrockDungeonMobs
+version: 1.4.0
+main: id.my.javrocksmp.javrockdungeonmobs.JavrockDungeonMobs
+api-version: '1.21'
+author: Yasaka Studio / JavRock SMP
+description: 20-Floor Dungeon Mobs, Bosses, Zone Isolation, Checkpoints & Custom Upgrades
+
+commands:
+  dgpos1:
+    description: Set posisi 1 zona dungeon (dungeon1 - dungeon20)
+    usage: /dgpos1 <dungeon1..dungeon20>
+    permission: javrockdungeon.admin
+  dgpos2:
+    description: Set posisi 2 zona dungeon (dungeon1 - dungeon20)
+    usage: /dgpos2 <dungeon1..dungeon20>
+    permission: javrockdungeon.admin
+  safepos1:
+    description: Set posisi 1 zona safezone
+    usage: /safepos1
+    permission: javrockdungeon.admin
+  safepos2:
+    description: Set posisi 2 zona safezone
+    usage: /safepos2
+    permission: javrockdungeon.admin
+  setdg:
+    description: Set titik spawn player untuk dungeon level 1-20
+    usage: /setdg <1..20>
+    permission: javrockdungeon.admin
+  gateto:
+    description: Set titik spawn portal menuju dungeon level 2-20
+    usage: /gateto <2..20>
+    permission: javrockdungeon.admin
+  setlb:
+    description: Set lokasi lobby/shop dungeon untuk /shopdg
+    usage: /setlb
+    permission: javrockdungeon.admin
+  shopdg:
+    description: Teleport ke lobby/shop dungeon
+    usage: /shopdg
+  dg:
+    description: Buka menu Start / Continue / Leave Dungeon
+    usage: /dg
+  dgkit:
+    description: Pasang kit awal dungeon (Full Iron Prot III-IV)
+    usage: /dgkit
+  dgnpc:
+    description: Spawn Villager NPC Trading & Upgrade Dungeon
+    usage: /dgnpc
+    permission: javrockdungeon.admin
+  dungeon:
+    description: Lihat katalog drop item, upgrade armor & tools dungeon
+    usage: /dungeon
+  dgadmin:
+    description: Command admin pengelolaan JavrockDungeonMobs
+    usage: /dgadmin <reload|spawnwave|spawnboss|skip|openportal|clearportal|resetcp|removenpc>
+    permission: javrockdungeon.admin
+
+permissions:
+  javrockdungeon.admin:
+    description: Akses penuh admin JavrockDungeonMobs
+    default: op

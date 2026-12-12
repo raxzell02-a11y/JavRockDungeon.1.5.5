@@ -1,0 +1,612 @@
+# ==============================================================================
+# JavrockDungeonMobs Configuration v1.4.0 (Paper 1.21.11)
+# Semua darah mob, kekuatan, ukuran boss, proteksi zona, 18 item drop, trading
+# (termasuk Elytra, Mace, Fireworks), & 5 tier upgrade dapat diatur di sini!
+# ==============================================================================
+
+settings:
+  prefix: "&8[&b&lᴅᴜɴɢᴇᴏɴ&8] &r"
+  max-levels: 20
+  # Jumlah total mob kroco di seluruh 20 lantai (100-500 mob):
+  base-mobs-per-floor: 50
+  extra-mobs-per-level: 1
+  # Scaling statistik monster seiring naiknya level
+  base-mob-health: 30.0
+  health-per-level: 18.0
+  base-mob-damage: 5.0
+  damage-per-level: 2.2
+  # Scaling statistik & ukuran Boss Dungeon per level
+  base-boss-health: 250.0
+  boss-health-per-level: 140.0
+  base-boss-damage: 12.0
+  boss-damage-per-level: 4.5
+  # Skala ukuran boss (2.0 = 2x lebih besar dari ukuran normal)
+  boss-scale-multiplier: 2.0
+  # Proteksi zona & anti kabur monster
+  block-natural-spawn-in-safezone: true
+  block-natural-spawn-in-dungeon: true
+  prevent-mob-teleport: true
+  lock-mobs-in-assigned-zone: true
+  # Proteksi Blok & PvP bawaan plugin (menimpa proteksi area SafeZone & Zona Dungeon tanpa bergantung WorldGuard)
+  protect-zone-blocks: true
+  disable-pvp-in-safezone: true
+  allow-pvp-in-dungeon-zone: true
+  # Syarat lantai spawn agar monster tidak spawn di udara / atas void / tepi sempit 1x1 atau 2x2
+  # min-solid-platform-radius: 1 berarti wajib ada lantai solid 3x3 (radius 1 blok ke segala arah dari titik spawn)
+  require-solid-floor: true
+  min-solid-platform-radius: 1
+  max-spawn-attempts-per-mob: 40
+  # Level checkpoint otomatis
+  checkpoint-levels:
+    - 5
+    - 10
+    - 15
+  # Batas maksimal level custom enchantment khusus di dalam zona dungeon
+  max-dungeon-enchant-level: 30
+  # Cooldown pengambilan /dgkit dalam detik
+  kit-cooldown-seconds: 300
+  # Portal aktif selama berapa detik setelah boss kalah
+  portal-open-seconds: 120
+  # Delay respawn kroco setelah boss kalah (120 detik = 2 menit, sama dengan durasi portal)
+  wave-respawn-delay-seconds: 120
+  # Pengaturan tombol Leave di menu /dg
+  leave-menu:
+    enabled: true
+    button-name: "&c&lʟᴇᴀᴠᴇ ᴅᴜɴɢᴇᴏɴ &7(ᴋᴇʟᴜᴀʀ)"
+    button-material: "BARRIER"
+    button-lore:
+      - "&7Keluar dari area dungeon dan kembali"
+      - "&7ke lokasi terakhir sebelum masuk dungeon."
+      - "&eKlik untuk kembali (/back)!"
+    # Jalankan command /back jika tersedia, atau gunakan lokasi tersimpan plugin
+    run-back-command: true
+    back-command: "back"
+
+messages:
+  boss-spawn: "&c&l⚠ BOSS DUNGEON TELAH TIBA! &7Kalahkan &4&l%boss% &7di &eʟᴇᴠᴇʟ %level%&7!"
+  boss-defeated: "&6&l★ %player% &etelah mengalahkan &c&l%boss% &edungeon level &b&l%level%&e!"
+  portal-opened: "&b&l✦ PORTAL DUNGEON TELAH TERBUKA! &fMasuk ke portal untuk menuju &eʟᴇᴠᴇʟ %next_level%&f!"
+  checkpoint-reached: "&a&l✔ CHECKPOINT TERSIMPAN! &7Progres Anda terkunci di &eᴅᴜɴɢᴇᴏɴ ʟᴇᴠᴇʟ %level%&7."
+  command-blocked: "&c✖ Anda tidak dapat menggunakan command apapun di dalam Zona Dungeon!"
+  block-protected: "&c✖ Blok di area Dungeon & SafeZone dilindungi dan tidak dapat dihancurkan atau dipasang!"
+  safezone-pvp-blocked: "&c✖ PvP dinonaktifkan di dalam SafeZone Dungeon!"
+  inv-stored: "&7[&eɪɴᴠᴇɴᴛᴏʀʏ&7] Item dunia luar disimpan aman. Anda memasuki mode &bᴅᴜɴɢᴇᴏɴ&7."
+  inv-restored: "&7[&eɪɴᴠᴇɴᴛᴏʀʏ&7] Item dungeon disimpan. Inventory dunia luar Anda telah dikembalikan."
+  outside-enchant-nerf: "&c⚠ Kekuatan enchant di atas batas vanilla dinetralkan di luar zona dungeon!"
+  leave-success: "&a✔ Anda telah keluar dari Dungeon dan kembali ke lokasi sebelumnya."
+  no-return-location: "&c✖ Lokasi sebelum masuk dungeon tidak ditemukan!"
+  npc-removed: "&a✔ NPC Trading & Upgrade Dungeon terdekat berhasil dihapus."
+  npc-not-found: "&c✖ Tidak ditemukan NPC Dungeon dalam radius 4 blok dari posisi Anda."
+
+# Kustomisasi nama mob kroco & boss tiap level (1-20)
+floors:
+  1:
+    mob-name: "&7[Lv.1] &fPenjaga Reruntuhan Lumut"
+    mob-type: "ZOMBIE"
+    boss-name: "&2&lGolem Lumut Kuno &7[Boss Lv.1]"
+    boss-type: "IRON_GOLEM"
+  2:
+    mob-name: "&7[Lv.2] &fKelelawar Stalaktit Gua"
+    mob-type: "SKELETON"
+    boss-name: "&6&lRaja Dripstone &7[Boss Lv.2]"
+    boss-type: "HUSK"
+  3:
+    mob-name: "&7[Lv.3] &6Prajurit Ngarai Merah"
+    mob-type: "HUSK"
+    boss-name: "&c&lPenjaga Terracotta &7[Boss Lv.3]"
+    boss-type: "RAVAGER"
+  4:
+    mob-name: "&7[Lv.4] &eMumi Makam Pasir"
+    mob-type: "HUSK"
+    boss-name: "&e&lFiraun Gurun Terkutuk &7[Boss Lv.4]"
+    boss-type: "WITHER_SKELETON"
+  5:
+    mob-name: "&7[Lv.5] &aPemburu Kuil Rimba"
+    mob-type: "BOGGED"
+    boss-name: "&2&lGuardian Kuil Rimba &7[Boss Lv.5 - Checkpoint]"
+    boss-type: "ELDER_GUARDIAN"
+  6:
+    mob-name: "&7[Lv.6] &6Pandai Besi Tembaga"
+    mob-type: "VINDICATOR"
+    boss-name: "&6&lAutomaton Tembaga &7[Boss Lv.6]"
+    boss-type: "IRON_GOLEM"
+  7:
+    mob-name: "&7[Lv.7] &dKristal Geode Hidup"
+    mob-type: "BREEZE"
+    boss-name: "&d&lArchon Amethyst &7[Boss Lv.7]"
+    boss-type: "RAVAGER"
+  8:
+    mob-name: "&7[Lv.8] &bRoh Gletser Beku"
+    mob-type: "STRAY"
+    boss-name: "&b&lTitan Es Abadi &7[Boss Lv.8]"
+    boss-type: "POLAR_BEAR"
+  9:
+    mob-name: "&7[Lv.9] &3Penjaga Kuil Tenggelam"
+    mob-type: "DROWNED"
+    boss-name: "&3&lLeviathan Prismarine &7[Boss Lv.9]"
+    boss-type: "ELDER_GUARDIAN"
+  10:
+    mob-name: "&7[Lv.10] &5Spora Jamur Kegelapan"
+    mob-type: "CAVE_SPIDER"
+    boss-name: "&5&lRaja Mycena &7[Boss Lv.10 - Checkpoint]"
+    boss-type: "RAVAGER"
+  11:
+    mob-name: "&7[Lv.11] &8Penghuni Katakombe Lumpur"
+    mob-type: "ZOMBIE_VILLAGER"
+    boss-name: "&8&lPenguasa Katakombe &7[Boss Lv.11]"
+    boss-type: "ZOGLIN"
+  12:
+    mob-name: "&7[Lv.12] &7Benteng Tuff Deepslate"
+    mob-type: "PILLAGER"
+    boss-name: "&7&lKomandan Benteng Batu &7[Boss Lv.12]"
+    boss-type: "RAVAGER"
+  13:
+    mob-name: "&7[Lv.13] &fKesatria Kuil Kuarsa"
+    mob-type: "VINDICATOR"
+    boss-name: "&f&lSeraphim Kuarsa Suci &7[Boss Lv.13]"
+    boss-type: "EVOKER"
+  14:
+    mob-name: "&7[Lv.14] &5Pengintai Celah Obsidian"
+    mob-type: "WITHER_SKELETON"
+    boss-name: "&5&lPenjaga Dimensi Retak &7[Boss Lv.14]"
+    boss-type: "RAVAGER"
+  15:
+    mob-name: "&7[Lv.15] &cPrajurit Lembah Crimson"
+    mob-type: "PIGLIN_BRUTE"
+    boss-name: "&4&lJenderal Crimson &7[Boss Lv.15 - Checkpoint]"
+    boss-type: "HOGLIN"
+  16:
+    mob-name: "&7[Lv.16] &3Penghisap Jiwa Warped"
+    mob-type: "WITHER_SKELETON"
+    boss-name: "&3&lHantu Jiwa Biru &7[Boss Lv.16]"
+    boss-type: "BLAZE"
+  17:
+    mob-name: "&7[Lv.17] &6Elemen Inti Magma"
+    mob-type: "MAGMA_CUBE"
+    boss-name: "&6&lColossus Vulkanik &7[Boss Lv.17]"
+    boss-type: "MAGMA_CUBE"
+  18:
+    mob-name: "&7[Lv.18] &ePenjaga Harta Blackstone"
+    mob-type: "PIGLIN_BRUTE"
+    boss-name: "&e&lRaja Emas Hitam &7[Boss Lv.18]"
+    boss-type: "PIGLIN_BRUTE"
+  19:
+    mob-name: "&7[Lv.19] &3Penjaga Benteng Sculk"
+    mob-type: "WITHER_SKELETON"
+    boss-name: "&3&lWarden Kegelapan Dalam &7[Boss Lv.19]"
+    boss-type: "RAVAGER"
+  20:
+    mob-name: "&7[Lv.20] &dKesatria Kehampaan Akhir"
+    mob-type: "WITHER_SKELETON"
+    boss-name: "&d&l&nDEWA KEHAMPAAN (FINAL BOSS) &7[Boss Lv.20]"
+    boss-type: "RAVAGER"
+
+# 18 Custom Mob Drops
+drops:
+  dungeon_coin:
+    material: "GOLD_NUGGET"
+    name: "&6&lᴋᴏɪɴ ᴅᴜɴɢᴇᴏɴ"
+    lore:
+      - "&7Mata uang utama dari monster dungeon."
+      - "&eTukarkan di NPC untuk makanan, Totem, Elytra, Mace, & Upgrade."
+    chance: 0.75
+    min-amount: 1
+    max-amount: 3
+    min-level: 1
+  ruin_bone:
+    material: "BONE"
+    name: "&f&lᴛᴜʟᴀɴɢ ʀᴇʀᴜɴᴛᴜʜᴀɴ"
+    lore:
+      - "&7Sisa tulang kuno dari penjaga lantai bawah."
+      - "&eBahan tukar ransum & fireworks."
+    chance: 0.55
+    min-amount: 1
+    max-amount: 2
+    min-level: 1
+  moss_essence:
+    material: "SLIME_BALL"
+    name: "&a&lᴇsᴇɴsɪ ʟᴜᴍᴜᴛ ᴀʙᴀᴅɪ"
+    lore:
+      - "&7Energi alami yang memadat di gua."
+      - "&eDigunakan untuk Upgrade Armor Tier 1."
+    chance: 0.45
+    min-amount: 1
+    max-amount: 2
+    min-level: 1
+  rusty_core:
+    material: "RAW_IRON"
+    name: "&7&lɪɴᴛɪ ʙᴇsɪ ᴋᴜɴᴏ"
+    lore:
+      - "&7Logam keras hasil tempaan dungeon."
+      - "&eDigunakan untuk Upgrade Senjata Tier 1."
+    chance: 0.42
+    min-amount: 1
+    max-amount: 2
+    min-level: 1
+  amber_shard:
+    material: "RESIN_CLUMP"
+    name: "&6&lᴘᴇᴄᴀʜᴀɴ ᴀᴍʙᴇʀ ɢᴜᴀ"
+    lore:
+      - "&7Kristal getah purba berkilau hangat."
+      - "&eBahan tukar Golden Apple & makanan."
+    chance: 0.40
+    min-amount: 1
+    max-amount: 2
+    min-level: 2
+  copper_gear:
+    material: "COPPER_INGOT"
+    name: "&6&lʀᴏᴅᴀ ɢɪɢɪ ᴛᴇᴍʙᴀɢᴀ"
+    lore:
+      - "&7Komponen mekanik dari lantai bengkel."
+      - "&eDigunakan untuk Upgrade Armor Tier 2."
+    chance: 0.35
+    min-amount: 1
+    max-amount: 2
+    min-level: 4
+  amethyst_crystal:
+    material: "AMETHYST_SHARD"
+    name: "&d&lᴋʀɪsᴛᴀʟ ᴀᴍᴇᴛʜʏsᴛ ᴍᴜʀɴɪ"
+    lore:
+      - "&7Beresonansi dengan sihir enchantment tinggi."
+      - "&eDigunakan untuk Upgrade Senjata Tier 2."
+    chance: 0.35
+    min-amount: 1
+    max-amount: 2
+    min-level: 5
+  glacier_heart:
+    material: "PRISMARINE_CRYSTALS"
+    name: "&b&lᴊᴀɴᴛᴜɴɢ ɢʟᴇᴛsᴇʀ"
+    lore:
+      - "&7Dingin membekukan yang tidak pernah mencair."
+      - "&eBahan tukar Totem of Undying."
+    chance: 0.30
+    min-amount: 1
+    max-amount: 1
+    min-level: 7
+  sunken_pearl:
+    material: "HEART_OF_THE_SEA"
+    name: "&3&lᴍᴜᴛɪᴀʀᴀ ᴋᴜɪʟ ᴛᴇɴɢɢᴇʟᴀᴍ"
+    lore:
+      - "&7Relik langka penjaga laut dalam."
+      - "&eDigunakan untuk Upgrade Armor Tier 3."
+    chance: 0.25
+    min-amount: 1
+    max-amount: 1
+    min-level: 8
+  mycena_spore:
+    material: "FERMENTED_SPIDER_EYE"
+    name: "&5&lʙᴜʙᴜᴋ sᴘᴏʀᴀ ᴍʏᴄᴇɴᴀ"
+    lore:
+      - "&7Spora pekat berenergi tinggi."
+      - "&eDigunakan untuk Upgrade Senjata Tier 3."
+    chance: 0.28
+    min-amount: 1
+    max-amount: 2
+    min-level: 9
+  quartz_relic:
+    material: "QUARTZ"
+    name: "&f&lʀᴇʟɪᴋ ᴋᴜᴀʀsᴀ sᴜᴄɪ"
+    lore:
+      - "&7Pecahan pilar suci lantai 13."
+      - "&eBahan tukar Enchanted Golden Apple."
+    chance: 0.24
+    min-amount: 1
+    max-amount: 2
+    min-level: 11
+  obsidian_scale:
+    material: "CRYING_OBSIDIAN"
+    name: "&5&lsɪsɪᴋ ᴏʙsɪᴅɪᴀɴ ᴍᴇɴᴀɴɢɪs"
+    lore:
+      - "&7Sangat keras dan menahan serangan berat."
+      - "&eDigunakan untuk Upgrade Armor Tier 4."
+    chance: 0.22
+    min-amount: 1
+    max-amount: 1
+    min-level: 13
+  crimson_ember:
+    material: "BLAZE_POWDER"
+    name: "&c&lʙᴀʀᴀ ᴀᴘɪ ᴄʀɪᴍsᴏɴ"
+    lore:
+      - "&7Api abadi yang meningkatkan daya tebas."
+      - "&eDigunakan untuk Upgrade Senjata Tier 4."
+    chance: 0.22
+    min-amount: 1
+    max-amount: 2
+    min-level: 14
+  soul_fragment:
+    material: "ECHO_SHARD"
+    name: "&3&lғʀᴀɢᴍᴇɴ ᴊɪᴡᴀ ᴡᴀʀᴘᴇᴅ"
+    lore:
+      - "&7Gema jiwa kuno dari kedalaman dungeon."
+      - "&eBahan tukar Elytra & Mace."
+    chance: 0.20
+    min-amount: 1
+    max-amount: 1
+    min-level: 15
+  gilded_ingot:
+    material: "NETHERITE_SCRAP"
+    name: "&6&lʟᴇᴍᴘᴇɴɢᴀɴ ʙʟᴀᴄᴋsᴛᴏɴᴇ ᴇᴍᴀs"
+    lore:
+      - "&7Logam kuno berlapis emas murni."
+      - "&eDigunakan untuk Upgrade Armor Tier 5 (Maksimal)."
+    chance: 0.16
+    min-amount: 1
+    max-amount: 1
+    min-level: 17
+  sculk_core:
+    material: "NETHER_STAR"
+    name: "&3&lɪɴᴛɪ ᴋᴇɢᴇʟᴀᴘᴀɴ sᴄᴜʟᴋ"
+    lore:
+      - "&7Jantung kegelapan dari Warden terdalam."
+      - "&eDigunakan untuk Upgrade Senjata Tier 5 (Maksimal)."
+    chance: 0.14
+    min-amount: 1
+    max-amount: 1
+    min-level: 18
+  void_crown_shard:
+    material: "DRAGON_BREATH"
+    name: "&d&lᴋʀɪsᴛᴀʟ ᴍᴀʜᴋᴏᴛᴀ ᴋᴇʜᴀᴍᴘᴀᴀɴ"
+    lore:
+      - "&7Hanya jatuh dari monster lantai puncak."
+      - "&eBahan tukar Elytra & Mace legendaris."
+    chance: 0.12
+    min-amount: 1
+    max-amount: 1
+    min-level: 19
+  boss_trophy:
+    material: "NETHERITE_INGOT"
+    name: "&4&lᴛʀᴏғɪ ʙᴏss ᴅᴜɴɢᴇᴏɴ"
+    lore:
+      - "&7Bukti menaklukkan Boss Dungeon."
+      - "&eDapat ditukar dengan hadiah spesial di NPC."
+    chance: 1.0
+    min-amount: 1
+    max-amount: 1
+    min-level: 1
+    boss-only: true
+
+# Kit awal (/dgkit)
+kit:
+  helmet:
+    material: "IRON_HELMET"
+    name: "&b&lʜᴇʟᴍ ᴘᴇɴᴊᴇʟᴀᴊᴀʜ ᴅᴜɴɢᴇᴏɴ"
+    enchants:
+      PROTECTION: 3
+      UNBREAKING: 3
+  chestplate:
+    material: "IRON_CHESTPLATE"
+    name: "&b&lᴢɪʀᴀʜ ᴘᴇɴᴊᴇʟᴀᴊᴀʜ ᴅᴜɴɢᴇᴏɴ"
+    enchants:
+      PROTECTION: 4
+      UNBREAKING: 3
+  leggings:
+    material: "IRON_LEGGINGS"
+    name: "&b&lᴄᴇʟᴀɴᴀ ʙᴇsɪ ᴅᴜɴɢᴇᴏɴ"
+    enchants:
+      PROTECTION: 3
+      UNBREAKING: 3
+  boots:
+    material: "IRON_BOOTS"
+    name: "&b&lʙᴏᴏᴛs ᴘᴇɴᴊᴇʟᴀᴊᴀʜ ᴅᴜɴɢᴇᴏɴ"
+    enchants:
+      PROTECTION: 4
+      FEATHER_FALLING: 3
+      UNBREAKING: 3
+  sword:
+    material: "IRON_SWORD"
+    name: "&f&lᴘᴇᴅᴀɴɢ ᴘᴇɴᴊᴇʟᴀᴊᴀʜ ᴅᴜɴɢᴇᴏɴ"
+    enchants:
+      SHARPNESS: 4
+      UNBREAKING: 3
+  shield:
+    material: "SHIELD"
+    name: "&b&lᴘᴇʀɪsᴀɪ ᴘᴇɴᴊᴇʟᴀᴊᴀʜ ᴅᴜɴɢᴇᴏɴ"
+    enchants:
+      UNBREAKING: 3
+  food-amount: 32
+
+# 5 Tier Upgrade Armor
+armor-upgrades:
+  1:
+    tier-name: "&a&lᴛɪᴇʀ ɪ - ᴢɪʀᴀʜ ʟᴜᴍᴜᴛ ᴘᴇʟɪɴᴅᴜɴɢ"
+    cost-drop: "moss_essence"
+    cost-amount: 4
+    coin-cost: 5
+    helmet: "DIAMOND_HELMET"
+    chestplate: "DIAMOND_CHESTPLATE"
+    leggings: "DIAMOND_LEGGINGS"
+    boots: "DIAMOND_BOOTS"
+    enchants:
+      PROTECTION: 8
+      UNBREAKING: 5
+  2:
+    tier-name: "&6&lᴛɪᴇʀ ɪɪ - ᴢɪʀᴀʜ ᴛᴇᴍʙᴀɢᴀ ᴛᴇᴍᴘᴀ"
+    cost-drop: "copper_gear"
+    cost-amount: 5
+    coin-cost: 10
+    helmet: "DIAMOND_HELMET"
+    chestplate: "DIAMOND_CHESTPLATE"
+    leggings: "DIAMOND_LEGGINGS"
+    boots: "DIAMOND_BOOTS"
+    enchants:
+      PROTECTION: 12
+      UNBREAKING: 8
+  3:
+    tier-name: "&3&lᴛɪᴇʀ ɪɪɪ - ᴢɪʀᴀʜ ᴘʀɪsᴍᴀʀɪɴᴇ ᴀʙᴀᴅɪ"
+    cost-drop: "sunken_pearl"
+    cost-amount: 4
+    coin-cost: 16
+    helmet: "NETHERITE_HELMET"
+    chestplate: "NETHERITE_CHESTPLATE"
+    leggings: "NETHERITE_LEGGINGS"
+    boots: "NETHERITE_BOOTS"
+    enchants:
+      PROTECTION: 16
+      THORNS: 5
+      UNBREAKING: 10
+  4:
+    tier-name: "&5&lᴛɪᴇʀ ɪᴠ - ᴢɪʀᴀʜ ᴏʙsɪᴅɪᴀɴ ᴋᴇɢᴇʟᴀᴘᴀɴ"
+    cost-drop: "obsidian_scale"
+    cost-amount: 5
+    coin-cost: 24
+    helmet: "NETHERITE_HELMET"
+    chestplate: "NETHERITE_CHESTPLATE"
+    leggings: "NETHERITE_LEGGINGS"
+    boots: "NETHERITE_BOOTS"
+    enchants:
+      PROTECTION: 20
+      THORNS: 8
+      UNBREAKING: 15
+  5:
+    tier-name: "&d&lᴛɪᴇʀ ᴠ - ᴢɪʀᴀʜ ᴅᴇᴡᴀ ᴋᴇʜᴀᴍᴘᴀᴀɴ"
+    cost-drop: "gilded_ingot"
+    cost-amount: 6
+    coin-cost: 35
+    helmet: "NETHERITE_HELMET"
+    chestplate: "NETHERITE_CHESTPLATE"
+    leggings: "NETHERITE_LEGGINGS"
+    boots: "NETHERITE_BOOTS"
+    enchants:
+      PROTECTION: 25
+      THORNS: 10
+      UNBREAKING: 20
+
+# 5 Tier Upgrade Pedang / Tools
+weapon-upgrades:
+  1:
+    tier-name: "&7&lᴘᴇᴅᴀɴɢ ɪɴᴛɪ ʙᴇsɪ ᴋᴜɴᴏ"
+    cost-drop: "rusty_core"
+    cost-amount: 4
+    coin-cost: 5
+    material: "DIAMOND_SWORD"
+    enchants:
+      SHARPNESS: 8
+      LOOTING: 3
+      UNBREAKING: 5
+  2:
+    tier-name: "&d&lᴘᴇᴅᴀɴɢ ᴋʀɪsᴛᴀʟ ᴀᴍᴇᴛʜʏsᴛ"
+    cost-drop: "amethyst_crystal"
+    cost-amount: 5
+    coin-cost: 10
+    material: "DIAMOND_SWORD"
+    enchants:
+      SHARPNESS: 13
+      SWEEPING_EDGE: 4
+      LOOTING: 4
+      UNBREAKING: 8
+  3:
+    tier-name: "&5&lᴘᴇᴅᴀɴɢ ʙɪsᴀ ᴍʏᴄᴇɴᴀ"
+    cost-drop: "mycena_spore"
+    cost-amount: 5
+    coin-cost: 16
+    material: "NETHERITE_SWORD"
+    enchants:
+      SHARPNESS: 18
+      FIRE_ASPECT: 3
+      LOOTING: 5
+      UNBREAKING: 10
+  4:
+    tier-name: "&c&lᴘᴇᴅᴀɴɢ ʙᴀʀᴀ ᴄʀɪᴍsᴏɴ"
+    cost-drop: "crimson_ember"
+    cost-amount: 6
+    coin-cost: 24
+    material: "NETHERITE_SWORD"
+    enchants:
+      SHARPNESS: 24
+      FIRE_ASPECT: 5
+      SWEEPING_EDGE: 6
+      UNBREAKING: 15
+  5:
+    tier-name: "&3&lᴘᴇᴅᴀɴɢ ᴘᴇᴍʙᴇʟᴀʜ ᴋᴇʜᴀᴍᴘᴀᴀɴ"
+    cost-drop: "sculk_core"
+    cost-amount: 6
+    coin-cost: 35
+    material: "NETHERITE_SWORD"
+    enchants:
+      SHARPNESS: 30
+      FIRE_ASPECT: 6
+      SWEEPING_EDGE: 8
+      LOOTING: 6
+      UNBREAKING: 20
+
+# Trading Consumables, Relics, Elytra, Mace, & Fireworks di NPC (/dgnpc)
+trades:
+  steak:
+    name: "&6&lʀᴀɴsᴜᴍ ᴅᴀɢɪɴɢ ᴘᴀɴɢɢᴀɴɢ (x16)"
+    result-material: "COOKED_BEEF"
+    result-amount: 16
+    cost-drop: "dungeon_coin"
+    cost-amount: 2
+  golden_carrot:
+    name: "&e&lᴡᴏʀᴛᴇʟ ᴇᴍᴀs ᴅᴜɴɢᴇᴏɴ (x16)"
+    result-material: "GOLDEN_CARROT"
+    result-amount: 16
+    cost-drop: "amber_shard"
+    cost-amount: 2
+  golden_apple:
+    name: "&6&lɢᴏʟᴅᴇɴ ᴀᴘᴘʟᴇ (x4)"
+    result-material: "GOLDEN_APPLE"
+    result-amount: 4
+    cost-drop: "dungeon_coin"
+    cost-amount: 6
+  totem:
+    name: "&e&lᴛᴏᴛᴇᴍ ᴏғ ᴜɴᴅʏɪɴɢ"
+    result-material: "TOTEM_OF_UNDYING"
+    result-amount: 1
+    cost-drop: "glacier_heart"
+    cost-amount: 3
+  enchanted_golden_apple:
+    name: "&d&lᴇɴᴄʜᴀɴᴛᴇᴅ ɢᴏʟᴅᴇɴ ᴀᴘᴘʟᴇ"
+    result-material: "ENCHANTED_GOLDEN_APPLE"
+    result-amount: 1
+    cost-drop: "quartz_relic"
+    cost-amount: 4
+  boss_totem_pack:
+    name: "&4&lᴘᴀᴋᴇᴛ ʙᴏss: ᴛᴏᴛᴇᴍ & ᴇɢᴀᴘ"
+    result-material: "TOTEM_OF_UNDYING"
+    result-amount: 2
+    cost-drop: "boss_trophy"
+    cost-amount: 1
+  fireworks:
+    name: "&c&lᴋᴇᴍʙᴀɴɢ ᴀᴘɪ ᴘᴇʟᴜɴᴄᴜʀ (x32)"
+    result-material: "FIREWORK_ROCKET"
+    result-amount: 32
+    cost-drop: "ruin_bone"
+    cost-amount: 3
+  breeze_rod:
+    name: "&b&lᴛᴏɴɢᴋᴀᴛ ᴀɴɢɪɴ (ʙʀᴇᴇᴢᴇ ʀᴏᴅ)"
+    result-material: "BREEZE_ROD"
+    result-amount: 2
+    cost-drop: "soul_fragment"
+    cost-amount: 2
+  elytra:
+    name: "&b&lᴇʟʏᴛʀᴀ ᴘᴇɴᴀᴋʟᴜᴋ ʟᴀɴɢɪᴛ"
+    result-material: "ELYTRA"
+    result-amount: 1
+    cost-drop: "soul_fragment"
+    cost-amount: 5
+    enchants:
+      UNBREAKING: 5
+      MENDING: 1
+  mace:
+    name: "&5&lɢᴀᴅᴀ ᴘᴇɴɢʜᴀɴᴄᴜʀ (ᴍᴀᴄᴇ)"
+    result-material: "MACE"
+    result-amount: 1
+    cost-drop: "void_crown_shard"
+    cost-amount: 4
+    enchants:
+      DENSITY: 5
+      BREACH: 4
+      WIND_BURST: 3
+      UNBREAKING: 5
+
+  spear:
+    name: "&6&lᴛᴏᴍʙᴀᴋ ᴘᴇɴᴊᴇʟᴀᴊᴀʜ (sᴘᴇᴀʀ)"
+    result-material: "TRIDENT"
+    result-amount: 1
+    cost-drop: "boss_trophy"
+    cost-amount: 2
+    enchants:
+      LOYALTY: 3
+      IMPALING: 5
+      UNBREAKING: 5
